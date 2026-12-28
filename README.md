@@ -18,7 +18,21 @@ Nothing has to be installed with npm before using it; the plugin is plain JavaSc
 
 ## Install on another PC
 
-Copy `dist/dsh-external-chats-1.0.0.tgz` to the other machine.
+**Straight from GitHub source (recommended):**
+
+```sh
+dsh plugin --profile <profile> add github:Toons29/dsh-external-chats
+```
+
+or from an agent session:
+
+```text
+plugin_manager  action: install_bundle  target: github:Toons29/dsh-external-chats
+```
+
+The source repository is <https://github.com/Toons29/dsh-external-chats>. To pin a known commit, append `#<commit-sha>` to the `github:` spec. The package is plain JavaScript with no build step and no dependencies, so a git install needs no build-script approval.
+
+**From a tarball:** copy `dist/dsh-external-chats-1.0.0.tgz` to the other machine.
 
 **From a terminal, with the DSH CLI available:**
 
