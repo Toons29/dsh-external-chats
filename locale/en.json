@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "External chats",
+    "description": "Shows your local Claude Code and Codex (ChatGPT) chats in the Harness sidebar. Use the Regular | External toggle under New session: Regular is the normal Harness sidebar; External lists your Claude Code and Codex chats grouped by project, each with its Claude or ChatGPT logo. Click a chat to read its transcript, copy it as context, summarize it into a note, or use Import into DeepSeek to turn it into a regular, continuable DeepSeek chat. It reads local log files only (~/.claude, ~/.codex and, when present, the Claude desktop session registry); it sends no data and makes no model calls itself. With the plugin off, the sidebar returns to its normal view and no external chats are shown."
+  }
+}

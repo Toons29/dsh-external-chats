@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Externe chats",
+    "description": "Toont je lokale Claude Code- en Codex (ChatGPT)-gesprekken in de Harness-zijbalk. Gebruik de schakelaar Regulier | Extern onder Nieuwe sessie: Regulier is de gewone Harness-zijbalk; Extern toont je Claude Code- en Codex-gesprekken gegroepeerd per project, met het bijbehorende Claude- of ChatGPT-logo. Klik op een gesprek om het transcript te lezen, het als context te kopiëren, er een samenvatting met actiepunten van te maken, of kies Importeer in DeepSeek om er een normale, doorlopende DeepSeek-chat van te maken. De plugin leest alleen lokale logbestanden (~/.claude, ~/.codex en, indien aanwezig, het sessieregister van de Claude-desktopapp); hij verstuurt niets en doet zelf geen modelaanroepen. Staat de plugin uit, dan is de zijbalk weer de gewone weergave en zie je geen externe chats."
+  }
+}
