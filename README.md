@@ -52,9 +52,27 @@ plugin_manager  action: install_bundle  target: C:\path\to\dsh-external-chats-1.
 
 After installing, **Plugins** should list **External chats** with its icon. Open any conversation: the Regular | External toggle appears under **New session**. If the plugin was installed while DSH was already open, reload the page (client code) and, if the host half was not activated, restart DSH once.
 
+### Updating to a newer release
+
+A Git install is locked to the commit it resolved when it was added. To move to a newer release, remove the bundle and add it again — in Plugins, or from an agent session:
+
+```text
+plugin_manager  action: remove_bundle  target: dsh-external-chats
+plugin_manager  action: install_bundle  target: github:Toons29/dsh-external-chats
+```
+
+With the CLI (with DSH closed for that profile):
+
+```sh
+dsh plugin --profile <profile> remove dsh-external-chats
+dsh plugin --profile <profile> add github:Toons29/dsh-external-chats
+```
+
+To pin a known release, install `github:Toons29/dsh-external-chats#<commit-sha>`. The imported-chat map in `~/.dsh/external-chats/imports.json` and your imported DeepSeek sessions are kept.
+
 ### Upgrading from the earlier development copy
 
-Earlier builds of this plugin were installed from this checkout as `@local/external-chats`. That name is retired. Remove the old bundle first (`plugin_manager remove_bundle @local/external-chats`, or `dsh plugin remove @local/external-chats`) and then install the tarball. The imported-chat map in `~/.dsh/external-chats/imports.json` and your imported DeepSeek sessions are kept.
+Earlier builds of this plugin were installed from this checkout as `@local/external-chats`. That name is retired. Remove the old bundle first (`plugin_manager remove_bundle @local/external-chats`, or `dsh plugin remove @local/external-chats`) and then install the tarball.
 
 ## What it does
 
