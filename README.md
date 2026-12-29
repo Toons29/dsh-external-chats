@@ -32,12 +32,12 @@ plugin_manager  action: install_bundle  target: github:Toons29/dsh-external-chat
 
 The source repository is <https://github.com/Toons29/dsh-external-chats>. To pin a known commit, append `#<commit-sha>` to the `github:` spec. The package is plain JavaScript with no build step and no dependencies, so a git install needs no build-script approval.
 
-**From a tarball:** copy `dist/dsh-external-chats-1.0.0.tgz` to the other machine.
+**From a tarball:** copy `dist/dsh-external-chats-1.0.1.tgz` to the other machine.
 
 **From a terminal, with the DSH CLI available:**
 
 ```sh
-dsh plugin --profile <profile> add ./dsh-external-chats-1.0.0.tgz
+dsh plugin --profile <profile> add ./dsh-external-chats-1.0.1.tgz
 ```
 
 Then start DSH with that profile (or just restart the desktop app if `<profile>` is its normal profile). The `dsh plugin` command accepts a path to the tarball directly and links the bundle into the profile.
@@ -45,7 +45,7 @@ Then start DSH with that profile (or just restart the desktop app if `<profile>`
 **From the desktop app / an agent session**, install the same file with the plugin manager:
 
 ```text
-plugin_manager  action: install_bundle  target: C:\path\to\dsh-external-chats-1.0.0.tgz
+plugin_manager  action: install_bundle  target: C:\path\to\dsh-external-chats-1.0.1.tgz
 ```
 
 **From Plugins → Add plugin**: install the local tarball path if your DSH build offers the local path choice.
@@ -106,7 +106,7 @@ On Windows the Claude desktop registry is discovered under `%LOCALAPPDATA%\Claud
 - `index.js` — Host half. Registers the loopback prefix route `/api/external-chats/...` (`chats`, `chat`, `summary`, `note`, `import`, `asset/*`), and the optional `external_chats` tool when the profile has a tool registry.
 - `chat-sources.js` — reads/normalizes JSONL logs (pure Node), caches per file by mtime + size. Codex items come from `event_msg/item_completed` (falling back to `response_item` messages); Claude from `user`/`assistant` records, skipping sidechains, tool-result-only turns and CLI-injected markup. Titles: Claude `custom-title.json` / desktop registry, Codex `session_index.jsonl`. Parent links: Claude `spawnedFrom`, Codex `thread_spawn_edges` (through `node:sqlite` when present).
 - `client.js` — browser half: the split toggle is a HOC layer in `sidebar.session.action` (in the New-session row, under the button, styled like the Plugins / Automation tasks nav rows). While External is selected it registers a `sidebar.workspaces` occupant at priority `-1` (shadows the shipped workspace browser; disposing restores the untouched Regular browser). It also holds the `external-chats` main panel for transcript/summary/import and the `external_chats` sidebar browsing view.
-- `import-chat.js` — cold session import path (see above).
+- `import-chat.js` — cold session import path (see above). In DSH 0.4 a Workspace no longer exposes `.path`; the importer reads its directory from the registry's `environments.mainDirectory(workspace.defaultEnvironmentId)` (with the old `workspace.path` fallback), so imported sessions get a real `cwd` in their lossless-JSON header.
 - `media/` — processed source logos served by `/api/external-chats/asset/*` and used as CSS masks. The original attachments are not shipped.
 - `locale/*.json` — plugin manager metadata (title, description). `locale/en.json`/`nl.json`; UI strings live in `client.js`.
 

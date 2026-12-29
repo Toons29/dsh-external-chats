@@ -17,6 +17,26 @@ function isScratchPath(value) {
   return /[\\/]claude[-_]?\d*\.?claude-?data[\\/]/i.test(value) || /[\\/]scratch-(?:workspaces|\d)/i.test(value)
 }
 
+/**
+ * Directory a workspace starts in. DSH 0.3 exposed `workspace.path`; DSH 0.4
+ * moved it into the workspace's default environment and its main directory.
+ */
+function workspaceDirectory(registry, workspace) {
+  if (!workspace) return undefined
+  if (typeof workspace.path === 'string' && workspace.path) return workspace.path
+  const environmentId = workspace.defaultEnvironmentId
+  const environments = registry && registry.environments
+  if (environmentId && environments && typeof environments.mainDirectory === 'function') {
+    try {
+      const directory = environments.mainDirectory(environmentId)
+      if (typeof directory === 'string' && directory) return directory
+    } catch {
+      /* a workspace whose environment record is unavailable has no usable directory */
+    }
+  }
+  return undefined
+}
+
 async function readImportMap(file) {
   try {
     const parsed = JSON.parse(await readFile(file, 'utf8'))
@@ -149,7 +169,8 @@ async function doImport(ctx, store, source, id) {
   let workspace
   if (registry) {
     const workspaces = registry.list()
-    workspace = cwd ? workspaces.find((candidate) => normPath(candidate.path) === normPath(cwd)) : undefined
+    const directoryOf = (candidate) => workspaceDirectory(registry, candidate)
+    workspace = cwd ? workspaces.find((candidate) => normPath(directoryOf(candidate)) === normPath(cwd)) : undefined
     if (!workspace && cwd && existsSync(cwd) && !isScratchPath(cwd)) {
       try {
         workspace = await registry.create(cwd)
@@ -157,14 +178,19 @@ async function doImport(ctx, store, source, id) {
         workspace = undefined
       }
     }
-    if (!workspace) workspace = workspaces.find((candidate) => normPath(candidate.path) === normPath(home))
+    if (!workspace) workspace = workspaces.find((candidate) => normPath(directoryOf(candidate)) === normPath(home))
   }
-  const sessionCwd = workspace ? workspace.path : cwd && existsSync(cwd) ? cwd : home
+  // DSH 0.4 requires every header value to be losslessly JSON-serializable, so
+  // never let cwd be undefined: fall back to the existing source directory or home.
+  const sessionCwd = workspaceDirectory(registry, workspace) || (cwd && existsSync(cwd) ? cwd : home)
 
   let presetId
   try {
     const presets = ctx.get('agentPresets')
-    if (presets && typeof presets.resolve === 'function') presetId = (await presets.resolve(undefined)).id
+    if (presets && typeof presets.resolve === 'function') {
+      const resolved = await presets.resolve(undefined)
+      if (resolved && typeof resolved.id === 'string' && resolved.id) presetId = resolved.id
+    }
   } catch {
     presetId = undefined
   }
